@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <!-- Gradiente de Fundo Cinematográfico -->
+    <radialGradient id="bg-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1a2b4c" />
+      <stop offset="60%" stop-color="#0a0f1d" />
+      <stop offset="100%" stop-color="#04060a" />
+    </radialGradient>
+
+    <!-- Brilho Externo do Anel (Glow) -->
+    <filter id="gold-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" result="blur1" />
+      <feGaussianBlur stdDeviation="25" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Sombra Interna e Volume 3D -->
+    <filter id="drop-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="15" flood-color="#000000" flood-opacity="0.6" />
+    </filter>
+
+    <!-- Gradiente Principal do Corpo de Ouro -->
+    <linearGradient id="gold-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE066" />
+      <stop offset="20%" stop-color="#F5B000" />
+      <stop offset="45%" stop-color="#A36200" />
+      <stop offset="60%" stop-color="#FFD54F" />
+      <stop offset="80%" stop-color="#FFF59D" />
+      <stop offset="100%" stop-color="#B87B00" />
+    </linearGradient>
+
+    <!-- Gradiente para a Borda Externa Solta (Highlight de Contorno) -->
+    <linearGradient id="gold-rim" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B87B00" />
+      <stop offset="30%" stop-color="#FFECB3" />
+      <stop offset="50%" stop-color="#FFF" />
+      <stop offset="70%" stop-color="#FFE082" />
+      <stop offset="100%" stop-color="#7A4B00" />
+    </linearGradient>
+
+    <!-- Gradiente do Brilho Angular Intenso -->
+    <linearGradient id="sparkle-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+      <stop offset="50%" stop-color="#FFF59D" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#FFF59D" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Fundo Escuro com Brilho Radial -->
+  <rect width="500" height="500" fill="url(#bg-glow)" />
+
+  <!-- Halo Luminoso Dourado -->
+  <ellipse cx="250" cy="250" rx="165" ry="165" fill="none" stroke="#FFD700" stroke-width="20" opacity="0.15" filter="url(#gold-glow)" />
+
+  <!-- Grupo do Anel Principal -->
+  <g filter="url(#drop-shadow)">
+    <!-- Formato Base do Anel (Preenchimento Donut) -->
+    <path fill-rule="evenodd" d="
+      M 250,70
+      A 180,180 0 1,1 249.9,70
+      Z
+      M 250,135
+      A 115,115 0 1,0 250.1,135
+      Z"
+      fill="url(#gold-body)"
+      filter="url(#gold-glow)" />
+
+    <!-- Reflexo de Luz Interno (Corte Côncavo) -->
+    <path fill-rule="evenodd" d="
+      M 250,80
+      A 170,170 0 1,1 249.9,80
+      Z
+      M 250,135
+      A 115,115 0 1,0 250.1,135
+      Z"
+      fill="url(#gold-rim)"
+      opacity="0.3" />
+
+    <!-- Brilho Especular Superior (Arco Curvo de Destaque) -->
+    <path d="M 130,130 A 165,165 0 0,1 350,110" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" opacity="0.85" filter="blur(2px)" />
+    <path d="M 145,140 A 150,150 0 0,1 335,122" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.9" />
+
+    <!-- Sombra de Profundidade na Cavidade Inferior -->
+    <path d="M 140,340 A 165,165 0 0,0 360,330" fill="none" stroke="#5C3A00" stroke-width="14" stroke-linecap="round" opacity="0.6" filter="blur(4px)" />
+  </g>
+
+  <!-- Estrela de Brilho / Sparkle Superior Esquerdo -->
+  <g transform="translate(140, 120)">
+    <!-- Feixes Primários -->
+    <path d="M 0,-45 Q 0,0 45,0 Q 0,0 0,45 Q 0,0 -45,0 Q 0,0 0,-45 Z" fill="url(#sparkle-grad)" />
+    <!-- Feixes Diagonais Secundários -->
+    <path d="M 0,-25 Q 0,0 25,0 Q 0,0 0,25 Q 0,0 -25,0 Q 0,0 0,-25 Z" fill="#FFFFFF" transform="rotate(45)" opacity="0.8" />
+    <!-- Centro Radiante -->
+    <circle cx="0" cy="0" r="5" fill="#FFFFFF" filter="drop-shadow(0 0 5px #FFF)" />
+  </g>
+
+  <!-- Pequeno Brilho Secundário Inferior Direito -->
+  <g transform="translate(355, 340) scale(0.5)">
+    <path d="M 0,-45 Q 0,0 45,0 Q 0,0 0,45 Q 0,0 -45,0 Q 0,0 0,-45 Z" fill="url(#sparkle-grad)" />
+    <circle cx="0" cy="0" r="6" fill="#FFFFFF" />
+  </g>
+
+  <!-- Partículas Mágicas Flutuantes -->
+  <circle cx="100" cy="200" r="3" fill="#FFF59D" opacity="0.7" filter="drop-shadow(0 0 3px #FFD54F)" />
+  <circle cx="390" cy="170" r="2" fill="#FFF" opacity="0.8" />
+  <circle cx="130" cy="380" r="2.5" fill="#FFF59D" opacity="0.6" />
+  <circle cx="360" cy="230" r="4" fill="#FFFFFF" opacity="0.5" filter="drop-shadow(0 0 4px #FFF)" />
+</svg>

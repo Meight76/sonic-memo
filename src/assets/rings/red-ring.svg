@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <!-- Gradientes do Anel Vermelho Metálico -->
+    <linearGradient id="ring-outer-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252" />
+      <stop offset="18%" stop-color="#FF1744" />
+      <stop offset="42%" stop-color="#D50000" />
+      <stop offset="65%" stop-color="#700000" />
+      <stop offset="85%" stop-color="#C62828" />
+      <stop offset="100%" stop-color="#FF5252" />
+    </linearGradient>
+
+    <!-- Gradiente de Reflexo Tubular Curvo -->
+    <linearGradient id="ring-shine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85" />
+      <stop offset="35%" stop-color="#FF8A8A" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#D50000" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Sombra Interna da Cavidade do Anel -->
+    <radialGradient id="ring-inner-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="60%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="100%" stop-color="#4A0000" stop-opacity="0.65" />
+    </radialGradient>
+
+    <!-- Gradientes Facetados da Estrela 3D Perfeita (Regulada Geometricamente) -->
+    <!-- Facetas Claras (Lado Esquerdo de Cada Ponta) -->
+    <linearGradient id="facet-light-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B6B" />
+      <stop offset="100%" stop-color="#FF1744" />
+    </linearGradient>
+
+    <linearGradient id="facet-light-side" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF4D4D" />
+      <stop offset="100%" stop-color="#D50000" />
+    </linearGradient>
+
+    <!-- Facetas Escuras (Lado Direito de Cada Ponta) -->
+    <linearGradient id="facet-dark-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C62828" />
+      <stop offset="100%" stop-color="#700000" />
+    </linearGradient>
+
+    <linearGradient id="facet-dark-side" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B71C1C" />
+      <stop offset="100%" stop-color="#4A0000" />
+    </linearGradient>
+
+    <!-- Filtro de Sombra Suave -->
+    <filter id="drop-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000000" flood-opacity="0.3" />
+    </filter>
+
+    <!-- Filtro de Brilho Especular -->
+    <filter id="soft-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <g filter="url(#drop-shadow)">
+    <!-- 1. Corpo Do Anel Vermelho Metálico -->
+    <path fill-rule="evenodd" d="
+      M 250,20
+      A 230,230 0 1,1 249.9,20
+      Z
+      M 250,110
+      A 140,140 0 1,0 250.1,110
+      Z"
+      fill="url(#ring-outer-grad)" />
+
+    <!-- 2. Relevo Interno de Iluminação (Highlight Côncavo) -->
+    <path fill-rule="evenodd" d="
+      M 250,32
+      A 218,218 0 1,1 249.9,32
+      Z
+      M 250,110
+      A 140,140 0 1,0 250.1,110
+      Z"
+      fill="url(#ring-shine)"
+      opacity="0.55" />
+
+    <!-- 3. Sombra Interna do Anel -->
+    <circle cx="250" cy="250" r="140" fill="url(#ring-inner-shadow)" />
+
+    <!-- 4. Reflexos Tubular Curvos na Borda do Anel -->
+    <path d="M 85,155 A 205,205 0 0,1 415,155" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" opacity="0.8" filter="url(#soft-glow)" />
+    <path d="M 110,170 A 180,180 0 0,1 390,170" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.95" />
+    <path d="M 125,360 A 185,185 0 0,0 375,360" fill="none" stroke="#FF8A8A" stroke-width="7" stroke-linecap="round" opacity="0.3" />
+
+    <g id="star-3d">
+      <!-- Ponta 1: Topo -->
+      <polygon points="250,250 250,110 218.6,233.5" fill="url(#facet-light-top)" />
+      <polygon points="250,250 250,110 281.4,233.5" fill="url(#facet-dark-top)" />
+
+      <!-- Ponta 2: Direita Superior -->
+      <polygon points="250,250 383.1,206.7 281.4,233.5" fill="url(#facet-light-side)" />
+      <polygon points="250,250 383.1,206.7 269.4,292.9" fill="url(#facet-dark-side)" />
+
+      <!-- Ponta 3: Direita Inferior -->
+      <polygon points="250,250 332.3,363.3 269.4,292.9" fill="url(#facet-light-side)" />
+      <polygon points="250,250 332.3,363.3 250,303.5" fill="url(#facet-dark-side)" />
+
+      <!-- Ponta 4: Esquerda Inferior -->
+      <polygon points="250,250 167.7,363.3 250,303.5" fill="url(#facet-light-top)" />
+      <polygon points="250,250 167.7,363.3 230.6,292.9" fill="url(#facet-dark-side)" />
+
+      <!-- Ponta 5: Esquerda Superior -->
+      <polygon points="250,250 116.9,206.7 230.6,292.9" fill="url(#facet-light-top)" />
+      <polygon points="250,250 116.9,206.7 218.6,233.5" fill="url(#facet-dark-top)" />
+
+      <!-- Arestas Iluminadas no Centro da Estrela -->
+      <line x1="250" y1="110" x2="250" y2="250" stroke="#FFAAAA" stroke-width="2" opacity="0.8" />
+      <line x1="116.9" y1="206.7" x2="250" y2="250" stroke="#FFAAAA" stroke-width="1.8" opacity="0.7" />
+      <line x1="383.1" y1="206.7" x2="250" y2="250" stroke="#FF8888" stroke-width="1.5" opacity="0.4" />
+      <line x1="167.7" y1="363.3" x2="250" y2="250" stroke="#FFAAAA" stroke-width="1.5" opacity="0.5" />
+      <line x1="332.3" y1="363.3" x2="250" y2="250" stroke="#FF6666" stroke-width="1.2" opacity="0.3" />
+    </g>
+  </g>
+</svg>
